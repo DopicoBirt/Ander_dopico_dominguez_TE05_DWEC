@@ -1,0 +1,107 @@
+<main class="contenedor">
+  <h1>ADIVINA EL NUMERO</h1>
+  <p class="coin">▶ INSERT COIN ◀</p>
+
+  <div class="marcador">
+    <span>1UP <b>{{ nombre || '---' }}</b></span>
+    <span>RANGO <b>{{ rango ?? '--' }}</b></span>
+    <span>INTENTOS <b>{{ intentos ?? '--' }}</b></span>
+  </div>
+
+  <div class="fila">
+    <!-- Ejercicio 1: formulario de configuración -->
+    <form class="tarjeta" (ngSubmit)="recogerDatos()">
+      <h2>Configuración</h2>
+
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <div class="linea">
+          <input id="nombre" name="nombre" type="text"
+                 [(ngModel)]="nombre" #campoNombre="ngModel" [disabled]="juegoIniciado">
+          @if (campoNombre.dirty && nombreValido()) {
+            <span class="ok">✅</span>
+          }
+        </div>
+        @if (campoNombre.dirty && !nombreValido()) {
+          <span class="error">El nombre no puede estar vacío</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="apellido">Apellido</label>
+        <div class="linea">
+          <input id="apellido" name="apellido" type="text"
+                 [(ngModel)]="apellido" #campoApellido="ngModel" [disabled]="juegoIniciado">
+          @if (campoApellido.dirty && apellidoValido()) {
+            <span class="ok">✅</span>
+          }
+        </div>
+        @if (campoApellido.dirty && !apellidoValido()) {
+          <span class="error">El apellido no puede estar vacío</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="rango">Rango máximo</label>
+        <div class="linea">
+          <input id="rango" name="rango" type="number"
+                 [(ngModel)]="rango" #campoRango="ngModel" [disabled]="juegoIniciado">
+          @if (campoRango.dirty && rangoValido()) {
+            <span class="ok">✅</span>
+          }
+        </div>
+        @if (campoRango.dirty && !rangoValido()) {
+          <span class="error">El número introducido es menor que el rango mínimo (4)</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="intentos">Intentos</label>
+        <div class="linea">
+          <input id="intentos" name="intentos" type="number"
+                 [(ngModel)]="intentos" #campoIntentos="ngModel" [disabled]="juegoIniciado">
+          @if (campoIntentos.dirty && intentosValidos()) {
+            <span class="ok">✅</span>
+          }
+        </div>
+        @if (campoIntentos.dirty && !intentosValidos()) {
+          <span class="error">Debes tener al menos 1 intento</span>
+        }
+      </div>
+
+      <button type="submit" [disabled]="!formularioValido() || juegoIniciado">RECOGER DATOS</button>
+    </form>
+
+    <!-- Ejercicio 2: el juego -->
+    @if (juegoIniciado && configuracion) {
+      <section class="tarjeta">
+        <p class="bienvenida">Ongi Etorri {{ configuracion.nombre }} {{ configuracion.apellido }}</p>
+        <p class="info">Adivina un número entre 0 y {{ configuracion.rango - 1 }}</p>
+        <p class="vidas">{{ vidasRestantes() }}<span>{{ vidasPerdidas() }}</span></p>
+
+        <label for="numero">Tu número</label>
+        <div class="linea">
+          <input id="numero" type="number" [(ngModel)]="numeroUsuario" [disabled]="juegoTerminado">
+          <button type="button" (click)="enviar()"
+                  [disabled]="juegoTerminado || numeroUsuario === null">ENVIAR</button>
+        </div>
+
+        @if (mensaje) {
+          <p class="mensaje {{ colorMensaje }}">{{ mensaje }}</p>
+        }
+        
+      </section>
+    }
+
+    
+    <aside class="caballero">
+      <div class="bocadillo">{{ textoBocadillo() }}</div>
+      <img [src]="imagenCaballero()" alt="Caballero arcade"
+           [class.tiembla]="colorMensaje === 'azul'"
+           [class.bota]="colorMensaje === 'verde'">
+    </aside>
+  </div>
+
+  <p class="pie">© 1986 DOPICO GAMES</p>
+</main>
+

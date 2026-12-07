@@ -1,0 +1,23 @@
+/* You can add global styles to this file, and also import other style files */
+/* Estilos generales de toda la página */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #07021a;
+  color: #f2e9ff;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+}
+
+/* Efecto de pantalla de tubo: rayas horizontales encima de todo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 2px, transparent 2px 4px);
+  pointer-events: none;
+}

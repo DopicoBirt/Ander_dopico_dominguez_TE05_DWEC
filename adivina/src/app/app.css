@@ -1,0 +1,223 @@
+/* Colores de la máquina recreativa */
+:host {
+  --amarillo: #ffe600;
+  --rosa: #ff2bd6;
+  --cian: #22e4ff;
+  --morado: #5b3fa0;
+  --tarjeta: #0d0628;
+}
+
+.contenedor {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* Título pixelado con brillo y sombra rosa */
+h1 {
+  font-family: 'Press Start 2P', monospace;
+  text-align: center;
+  font-size: 30px;
+  color: var(--amarillo);
+  text-shadow: 0 0 8px var(--amarillo), 4px 4px 0 var(--rosa);
+  margin-bottom: 12px;
+}
+
+/* INSERT COIN parpadeando */
+.coin {
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: var(--cian);
+  margin-bottom: 24px;
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Marcador de arriba */
+.marcador {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  margin-bottom: 16px;
+}
+
+.marcador b {
+  color: var(--cian);
+}
+
+/* Las dos tarjetas, una al lado de la otra */
+.fila {
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  flex: 1;
+  min-width: 320px;
+  background: var(--tarjeta);
+  padding: 22px;
+  border: 4px solid var(--rosa);
+  box-shadow: 0 0 14px var(--rosa);
+}
+
+h2 {
+  font-size: 30px;
+  color: var(--cian);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Campos del formulario */
+.campo {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  color: var(--rosa);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+
+.linea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 3px solid var(--morado);
+  background: #000;
+  color: var(--amarillo);
+  font-family: 'VT323', monospace;
+  font-size: 24px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--amarillo);
+  box-shadow: 0 0 10px var(--amarillo);
+}
+
+input:disabled {
+  opacity: 0.6;
+}
+
+.ok {
+  font-size: 22px;
+}
+
+.error {
+  display: block;
+  color: #ff3b3b;
+  text-shadow: 0 0 6px #ff3b3b;
+  margin-top: 2px;
+}
+
+/* Botones tipo recreativa: se "hunden" al pulsarlos */
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: none;
+  background: var(--amarillo);
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  box-shadow: 4px 4px 0 var(--rosa);
+  cursor: pointer;
+}
+
+button:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+button:disabled {
+  background: #3a3450;
+  color: #777;
+  box-shadow: 4px 4px 0 #222;
+  cursor: not-allowed;
+}
+
+.linea button {
+  width: auto;
+  margin: 0;
+  padding: 12px 16px;
+}
+
+/* Zona del juego */
+.bienvenida {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--amarillo);
+  text-shadow: 0 0 8px var(--amarillo);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.info {
+  margin-bottom: 8px;
+}
+
+.vidas {
+  font-size: 28px;
+  color: #ff3b6b;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+  word-break: break-all;
+}
+
+.vidas span {
+  opacity: 0.25;
+}
+
+/* Mensaje del juego con brillo de neón y animación al aparecer */
+.mensaje {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  font-size: 28px;
+  text-transform: uppercase;
+  border: 3px solid currentColor;
+  text-shadow: 0 0 6px currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.rojo { color: #ff3b3b; }
+.naranja { color: #ff9f1c; }
+.amarillo { color: #ffe600; }
+.azul { color: #29b6ff; }
+.verde { color: #39ff14; }
+
+.pie {
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: var(--cian);
+  margin-top: 22px;
+}
