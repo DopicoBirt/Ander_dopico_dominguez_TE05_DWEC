@@ -97,6 +97,7 @@ label {
 
 input {
   flex: 1;
+  min-width: 0;
   padding: 6px 10px;
   border: 3px solid var(--morado);
   background: #000;
@@ -154,6 +155,7 @@ button:disabled {
 
 .linea button {
   width: auto;
+  flex-shrink: 0;
   margin: 0;
   padding: 12px 16px;
 }
@@ -213,6 +215,72 @@ button:disabled {
 .amarillo { color: #ffe600; }
 .azul { color: #29b6ff; }
 .verde { color: #39ff14; }
+
+/* Caballero: columna a la derecha de las tarjetas */
+.caballero {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* Bocadillo de cómic blanco */
+.bocadillo {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 var(--rosa);
+  padding: 8px 10px;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* Colita del bocadillo: un triángulo que apunta al caballero */
+.bocadillo::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  margin-left: -10px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 16px solid #000;
+}
+
+/* Imagen del caballero sin que se vea borrosa */
+.caballero img {
+  width: 208px;
+  image-rendering: pixelated;
+}
+
+/* Cuando el mensaje es Frío: tirita */
+.tiembla {
+  animation: tiembla 0.3s linear infinite;
+}
+
+@keyframes tiembla {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+/* Cuando gana: bota de alegría */
+.bota {
+  animation: bota 0.6s ease-in-out infinite;
+}
+
+@keyframes bota {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+  100% { transform: translateY(0); }
+}
 
 .pie {
   text-align: center;
